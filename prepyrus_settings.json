@@ -1,0 +1,14 @@
+{
+    "ignore_paths": [
+        "content/privacy.mdx",
+        "content/team.mdx",
+        "content/acknowledgements.mdx",
+        "content/_app.mdx",
+        "content/index.mdx",
+        "content/terms.mdx",
+        "content/article/",
+        "content/terms-symposia.mdx",
+        "content/contributing/",
+        "content/articles/index.mdx"
+    ]
+}
