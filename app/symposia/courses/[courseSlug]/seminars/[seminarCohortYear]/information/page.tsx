@@ -1,14 +1,4 @@
-import { SeminarCohortDetailsFrontPage } from "features/courses/components/SeminarCohortDetailsFrontPage";
-import { auth } from "lib/auth/authConfig";
-import { Loading } from "lib/components/animations/Loading";
-import { AuthViews } from "lib/components/auth/AuthViews";
-import { errorMessages } from "lib/config/errorMessages";
-import {
-    dbGetCourseBySlug,
-    dbGetSeminarCohortByCourseYearAndUser,
-} from "lib/database/dbFuncs";
 import { redirect } from "next/navigation";
-import { Suspense } from "react";
 
 export const dynamic = "force-dynamic";
 
@@ -26,37 +16,8 @@ export default async function SeminarCohortInformationPage({
     const missingParams = !seminarCohortYear || !courseSlug;
 
     if (missingParams) {
-        return redirect(`/?error=${errorMessages.missingParams}`);
+        return redirect(`/?error=??`);
     }
 
-    const session = await auth();
-    if (!session) {
-        return <AuthViews.MustBeLoggedIn />;
-    }
-
-    const course = await dbGetCourseBySlug(courseSlug);
-    if (!course) {
-        return redirect(`/?error=${errorMessages.courseNotFound}`);
-    }
-
-    const seminarCohort = await dbGetSeminarCohortByCourseYearAndUser({
-        year: parseInt(seminarCohortYear),
-        courseId: course.id,
-        userId: session.user.id,
-    });
-
-    if (!seminarCohort) {
-        return redirect(`/?error=${errorMessages.seminarCohortNotFound}`);
-    }
-    if (!seminarCohort.details) {
-        return redirect(
-            `/?error=${errorMessages.seminarCohortDetailsNotFound}`
-        );
-    }
-
-    return (
-        <Suspense fallback={<Loading.RingFullPage />}>
-            <SeminarCohortDetailsFrontPage seminarCohort={seminarCohort} />
-        </Suspense>
-    );
+    return null;
 }

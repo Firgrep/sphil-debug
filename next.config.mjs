@@ -26,22 +26,6 @@ const nextConfig = withNextra({
     //     });
     //     return config;
     // },
-    images: {
-        remotePatterns: [
-            {
-                protocol: "https",
-                hostname: "storage.googleapis.com",
-                port: "",
-                pathname: `/sphil-dev-images/**`,
-            },
-            {
-                protocol: "https",
-                hostname: "storage.googleapis.com",
-                port: "",
-                pathname: `/sphil-prod-images/**`,
-            },
-        ],
-    },
     // experimental: {
     //     turbo: {
     //         rules: {
